@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LeetCode Profile Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <h1>LeetCode Profile Analyzer</h1>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Enter LeetCode Username" required />
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if profile %}
+        <div class="profile-summary">
+            <h2>Profile Summary</h2>
+            <ul>
+                {% for key, val in profile.items() %}
+                <li><strong>{{ key }}:</strong> {{ val }}</li>
+                {% endfor %}
+            </ul>
+            <h3>Problem Distribution</h3>
+            <img src="data:image/png;base64,{{ chart }}" alt="Problem Distribution Chart" />
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
